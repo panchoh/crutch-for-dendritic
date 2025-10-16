@@ -2,8 +2,8 @@
   description = "Description for the project";
 
   inputs = {
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    flake-parts.url = "flake-parts";
+    nixpkgs.url = "nixpkgs/nixos-unstable";
   };
 
   outputs =

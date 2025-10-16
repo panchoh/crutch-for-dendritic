@@ -1,5 +1,5 @@
 {
-  description = "Description for the project";
+  description = "Exploratory creation of a flake-parts driven flake.";
 
   inputs = {
     flake-parts.url = "flake-parts";

@@ -4,6 +4,7 @@
   inputs = {
     systems.url = "github:nix-systems/default-linux";
     flake-parts.url = "flake-parts";
+    import-tree.url = "github:vic/import-tree";
     nixpkgs.url = "nixpkgs/nixos-unstable";
     home-manager.url = "home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -13,6 +14,7 @@
     inputs@{
       systems,
       flake-parts,
+      import-tree,
       home-manager,
       ...
     }:
@@ -20,8 +22,7 @@
       systems = import systems;
       imports = [
         home-manager.flakeModules.home-manager
-        ./modules/nixos.nix
-        ./modules/home-modules.nix
-      ];
+      ]
+      ++ [ (import-tree ./modules) ];
     };
 }

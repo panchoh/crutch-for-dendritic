@@ -1,3 +1,3 @@
 {
-  flake.homeModules.default.imports = [ ./home.nix ];
+  flake.homeModules.default.imports = [ ./_home.nix ];
 }

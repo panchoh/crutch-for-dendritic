@@ -15,14 +15,10 @@
       systems,
       flake-parts,
       import-tree,
-      home-manager,
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import systems;
-      imports = [
-        home-manager.flakeModules.home-manager
-      ]
-      ++ [ (import-tree ./modules) ];
+      imports = [ (import-tree ./modules) ];
     };
 }

@@ -12,13 +12,11 @@
 
   outputs =
     inputs@{
-      systems,
       flake-parts,
       import-tree,
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = import systems;
       imports = [ (import-tree ./modules) ];
     };
 }

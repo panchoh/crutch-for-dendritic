@@ -20,8 +20,8 @@
       systems = import systems;
       imports = [
         home-manager.flakeModules.home-manager
-        ./nixos.nix
-        ./home-modules.nix
+        ./modules/nixos.nix
+        ./modules/home-modules.nix
       ];
     };
 }

@@ -11,6 +11,6 @@
     verbose = true;
     useGlobalPkgs = true;
     useUserPackages = true;
-    users."pancho" = self.homeModules.default;
+    users."pancho" = inputs.copito.homeModules.default;
   };
 }

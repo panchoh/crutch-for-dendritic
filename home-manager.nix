@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ self, inputs, ... }:
 {
   imports = [
     inputs.home-manager.nixosModules.home-manager
@@ -11,6 +11,6 @@
     verbose = true;
     useGlobalPkgs = true;
     useUserPackages = true;
-    users."pancho" = ./home.nix;
+    users."pancho" = self.homeModules.default;
   };
 }

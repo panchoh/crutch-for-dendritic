@@ -1,0 +1,16 @@
+{ inputs, ... }:
+{
+  imports = [
+    inputs.home-manager.nixosModules.home-manager
+  ];
+
+  home-manager = {
+    # extraSpecialArgs = { inherit self' inputs box; };
+    backupFileExtension = "backup";
+    overwriteBackup = true;
+    verbose = true;
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users."pancho" = ./home.nix;
+  };
+}

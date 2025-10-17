@@ -4,10 +4,12 @@
   inputs = {
     flake-parts.url = "flake-parts";
     nixpkgs.url = "nixpkgs/nixos-unstable";
+    home-manager.url = "home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
-    inputs@{ flake-parts, ... }:
+    inputs@{ flake-parts, home-manager, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         # To import a flake module
@@ -15,6 +17,7 @@
         # 2. Add foo as a parameter to the outputs function
         # 3. Add here: foo.flakeModule
 
+        home-manager.flakeModules.home-manager
         ./nixos.nix
       ];
       systems = [

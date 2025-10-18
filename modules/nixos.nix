@@ -1,4 +1,8 @@
-{ self, inputs, ... }:
+{
+  self,
+  inputs,
+  ...
+}:
 {
   flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = {
@@ -6,11 +10,18 @@
       box = builtins.head inputs.copito.lib.boxen;
     };
     modules = [
+      self.nixosModules.default
       inputs.copito.nixosModules.default
+      (
+        { inputs, ... }:
+        {
+          disabledModules = [
+            (inputs.copito.outPath + "/modules/traits/services/home-manager/os/home-manager.nix")
+          ];
+        }
+      )
     ]
-    ++ [
-      ./_home-manager.nix
-    ];
+    ++ (builtins.head inputs.copito.lib.boxen).extraModules;
   };
 }
 

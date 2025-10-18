@@ -1,29 +1,42 @@
-{ self, inputs, ... }:
+{
+  inputs,
+  ...
+}:
 {
   imports = [
     inputs.home-manager.flakeModules.home-manager
   ];
 
-  flake.nixosModules.default = {
+  flake.nixosModules.default =
+    {
+      self,
+      inputs,
+      box,
+      ...
+    }:
+    {
+      imports = [
+        inputs.home-manager.nixosModules.home-manager
+      ];
 
-    imports = [
-      inputs.home-manager.nixosModules.home-manager
-    ];
+      assertions = [
+        {
+          assertion = box.userName != "";
+          message = "userName not defined.";
+        }
+      ];
 
-    home-manager = {
-      extraSpecialArgs = {
-        inherit self inputs;
-        box = (builtins.head self.lib.boxen);
+      home-manager = {
+        extraSpecialArgs = { inherit self inputs box; };
+        backupFileExtension = "backup";
+        overwriteBackup = true;
+        verbose = true;
+        useGlobalPkgs = true;
+        useUserPackages = true;
+        users.${box.userName}.imports = [
+          inputs.copito.homeModules.default
+        ]
+        ++ box.extraHomeModules;
       };
-      backupFileExtension = "backup";
-      overwriteBackup = true;
-      verbose = true;
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      users."pancho".imports = [
-        inputs.copito.homeModules.default
-      ]
-      ++ (builtins.head self.lib.boxen).extraHomeModules;
     };
-  };
 }

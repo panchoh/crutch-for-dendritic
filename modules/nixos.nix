@@ -3,26 +3,33 @@
   inputs,
   ...
 }:
+let
+  inherit (self.inputs.nixpkgs.lib.attrsets) nameValuePair;
+  inherit (self.inputs.nixpkgs.lib) nixosSystem;
+
+  mkSystem =
+    box:
+    nameValuePair box.hostName (nixosSystem {
+      specialArgs = { inherit self inputs box; };
+      modules = [
+        self.nixosModules.default
+        inputs.copito.nixosModules.default
+        (
+          { inputs, ... }:
+          {
+            disabledModules = [
+              (inputs.copito.outPath + "/modules/traits/services/home-manager/os/home-manager.nix")
+            ];
+          }
+        )
+      ]
+      ++ box.extraModules;
+    });
+
+  nixosConfigurations = self.lib.boxen |> map mkSystem |> builtins.listToAttrs;
+in
 {
-  flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
-    specialArgs = {
-      inherit self inputs;
-      box = builtins.head self.lib.boxen;
-    };
-    modules = [
-      self.nixosModules.default
-      inputs.copito.nixosModules.default
-      (
-        { inputs, ... }:
-        {
-          disabledModules = [
-            (inputs.copito.outPath + "/modules/traits/services/home-manager/os/home-manager.nix")
-          ];
-        }
-      )
-    ]
-    ++ (builtins.head self.lib.boxen).extraModules;
-  };
+  flake.nixosConfigurations = nixosConfigurations;
 }
 
 # TODO: implement mightyiam’s model:

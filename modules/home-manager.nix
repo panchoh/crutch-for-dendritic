@@ -13,7 +13,7 @@
     home-manager = {
       extraSpecialArgs = {
         inherit self inputs;
-        box = (builtins.head inputs.copito.lib.boxen);
+        box = (builtins.head self.lib.boxen);
       };
       backupFileExtension = "backup";
       overwriteBackup = true;
@@ -23,7 +23,7 @@
       users."pancho".imports = [
         inputs.copito.homeModules.default
       ]
-      ++ (builtins.head inputs.copito.lib.boxen).extraHomeModules;
+      ++ (builtins.head self.lib.boxen).extraHomeModules;
     };
   };
 }

@@ -7,7 +7,7 @@
   flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = {
       inherit self inputs;
-      box = builtins.head inputs.copito.lib.boxen;
+      box = builtins.head self.lib.boxen;
     };
     modules = [
       self.nixosModules.default
@@ -21,7 +21,7 @@
         }
       )
     ]
-    ++ (builtins.head inputs.copito.lib.boxen).extraModules;
+    ++ (builtins.head self.lib.boxen).extraModules;
   };
 }
 

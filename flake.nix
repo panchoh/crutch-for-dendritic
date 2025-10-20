@@ -59,8 +59,16 @@
   };
 
   outputs =
-    inputs@{ flake-parts, import-tree, ... }:
+    inputs@{
+      flake-parts,
+      import-tree,
+      copito,
+      ...
+    }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [ (import-tree ./modules) ];
+      imports = [
+        copito.flakeModules.default
+        (import-tree ./modules)
+      ];
     };
 }

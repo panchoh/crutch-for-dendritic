@@ -34,7 +34,7 @@
         useGlobalPkgs = true;
         useUserPackages = true;
         users.${box.userName}.imports = [
-          inputs.copito.homeModules.default
+          self.homeModules.default
         ]
         ++ box.extraHomeModules;
       };

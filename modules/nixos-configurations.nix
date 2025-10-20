@@ -13,7 +13,6 @@ let
       specialArgs = { inherit self inputs box; };
       modules = [
         self.nixosModules.default
-        inputs.copito.nixosModules.default
         (
           { inputs, ... }:
           {
